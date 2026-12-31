@@ -18,7 +18,9 @@ export class App implements OnInit {
   task = '';
   tasks: Task[] = [];
 
-  api = 'http://localhost:5000/tasks';
+  api = window.location.port === '4200'
+  ? 'http://localhost:5000/tasks'
+  : '/tasks';
 
   constructor(private http: HttpClient) {}
 
