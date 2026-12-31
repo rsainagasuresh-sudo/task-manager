@@ -1,0 +1,32 @@
+<div class="container">
+  <h1>Task Manager</h1>
+
+  <input [(ngModel)]="task"
+    placeholder="Enter task">
+
+  <button (click)="addTask()">
+    Add Task
+  </button>
+
+  <ul>
+    @for (t of tasks; track t.id) {
+      <li>
+        <span [class.done]="t.completed">
+          {{ t.name }}
+        </span>
+
+        <button (click)="editTask(t)">
+          Edit
+        </button>
+
+        <button (click)="deleteTask(t.id)">
+          Delete
+        </button>
+
+        <button (click)="completeTask(t)">
+          {{ t.completed ? 'Undo' : 'Complete' }}
+        </button>
+      </li>
+    }
+  </ul>
+</div>
