@@ -55,7 +55,10 @@ app.delete('/tasks/:id', (req, res) => {
   saveTasks();
   res.json({ message: 'Task deleted' });
 });
+app.use(express.static(
+  path.join(__dirname, '../task-manager/dist/task-manager/browser')
+));
 
-app.listen(5000, () => {
+app.listen(process.env.PORT || 5000, () => {
   console.log('Server running on port 5000');
 });
